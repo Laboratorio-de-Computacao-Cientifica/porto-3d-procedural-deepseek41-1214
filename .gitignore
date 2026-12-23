@@ -45,3 +45,6 @@ Thumbs.db
 
 # Screenshots oficiais do README NÃO são ignoradas
 !public/screenshots/*.png
+
+# Serviço local (start.sh/stop.sh)
+.run/

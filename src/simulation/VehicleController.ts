@@ -15,6 +15,8 @@ export interface VehicleAgent {
   wheelRadius: number;
   truck?: Truck;
   paused: boolean;
+  /** Altura do piso onde o veículo circula (m). */
+  groundY?: number;
 }
 
 /**
@@ -62,17 +64,18 @@ export class VehicleController {
       agent.u = (agent.u + du) % 1;
 
       const { position, tangent } = this.routeManager.sample(route, agent.u);
-      agent.object.position.set(position.x, 0, position.z);
-      const yaw = Math.atan2(tangent.x, tangent.z);
+      agent.object.position.set(position.x, agent.groundY ?? 0, position.z);
+      // o modelo do caminhão aponta para +X; alinha +X à tangente da rota
+      const yaw = Math.atan2(-tangent.z, tangent.x);
       agent.object.rotation.y = yaw;
 
-      // rotação das rodas
+      // rotação das rodas (eixo lateral Z)
       const distance = agent.speed * delta;
       if (agent.truck) {
         agent.truck.rotateWheels(distance);
       } else if (agent.wheels) {
         const angle = distance / agent.wheelRadius;
-        for (const w of agent.wheels) w.rotation.x += angle;
+        for (const w of agent.wheels) w.rotation.z += angle;
       }
 
       // parada em waypoint próximo

@@ -70,10 +70,14 @@ export class ContainerYard {
         const bz = startZ + br * (blockDepthZ + aisleZ);
 
         for (let bay = 0; bay < baysPerBlock; bay++) {
+          const x = bx + bay * bayLength + bayLength / 2;
+          // corredor da via de acesso norte-sul (portaria → cais)
+          if (x > -10 && x < 18) continue;
           for (let row = 0; row < rowsPerBlock; row++) {
             if (!rng.chance(fillProbability)) continue;
-            const x = bx + bay * bayLength + bayLength / 2;
             const z = bz + row * rowWidth + rowWidth / 2;
+            // corredor da via leste-oeste (z = 14)
+            if (Math.abs(z - 14) < 9.5) continue;
             const stack = rng.int(1, this.maxStackHeight);
             for (let level = 0; level < stack; level++) {
               const type = rng.pick(types);

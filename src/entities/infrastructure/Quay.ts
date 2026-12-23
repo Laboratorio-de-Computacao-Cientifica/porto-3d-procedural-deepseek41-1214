@@ -24,6 +24,7 @@ export class Quay {
     this.buildEdgeDetails();
     this.buildSignage();
     this.buildUtilities();
+    this.buildRoads();
     mergeStaticGroup(this.group);
   }
 
@@ -252,6 +253,38 @@ export class Quay {
       cabinet.position.set(x, quayY + 1.0, quayEdgeZ - 32);
       cabinet.castShadow = true;
       this.group.add(cabinet);
+    }
+  }
+
+  /** Vias internas de circulação de veículos (acesso e anel do pátio). */
+  private buildRoads(): void {
+    const { landHalfX, quayEdgeZ } = WORLD;
+    const roadMat = this.mat.asphalt(8, 4);
+    const lineMat = this.mat.paintedSteel(0xe8e8e0, 0.9, 0.1);
+
+    // via norte-sul: portaria → cais
+    const nsLength = quayEdgeZ - WORLD.yardMinZ;
+    const ns = new THREE.Mesh(this.geo.box(14, 0.02, nsLength), roadMat);
+    ns.position.set(4, 0.395, (quayEdgeZ + WORLD.yardMinZ) / 2);
+    ns.receiveShadow = true;
+    this.group.add(ns);
+
+    // via leste-oeste: circulação entre pátio e cais
+    const ew = new THREE.Mesh(this.geo.box(landHalfX * 2, 0.02, 14), roadMat);
+    ew.position.set(0, 0.395, 14);
+    ew.receiveShadow = true;
+    this.group.add(ew);
+
+    // faixas centrais tracejadas
+    for (let z = WORLD.yardMinZ + 4; z < quayEdgeZ - 4; z += 8) {
+      const dash = new THREE.Mesh(this.geo.box(0.3, 0.01, 3), lineMat);
+      dash.position.set(4, 0.41, z);
+      this.group.add(dash);
+    }
+    for (let x = -landHalfX + 4; x < landHalfX - 4; x += 8) {
+      const dash = new THREE.Mesh(this.geo.box(3, 0.01, 0.3), lineMat);
+      dash.position.set(x, 0.41, 14);
+      this.group.add(dash);
     }
   }
 }

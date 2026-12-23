@@ -2,7 +2,33 @@
 
 Aplicação web de modelagem, visualização e simulação de um **porto industrial tridimensional**, construído inteiramente de forma **procedural** com Three.js e TypeScript. Todos os objetos — navio, guindaste STS, contêineres, veículos, edificações, água e céu — são gerados por código a partir de uma seed determinística. Nenhum modelo 3D externo é utilizado.
 
-> Prova de conceito (PoC) para avaliar modelagem procedural, renderização em tempo real, animação de máquinas industriais, simulação logística, iluminação dinâmica, interação 3D e arquitetura modular. A caracterização do experimento está em [`readme.md`](readme.md).
+> Prova de conceito (PoC) para avaliar modelagem procedural, renderização em tempo real, animação de máquinas industriais, simulação logística, iluminação dinâmica, interação 3D e arquitetura modular. A caracterização do experimento está em [`note.md`](note.md).
+
+---
+
+## Caracterização do experimento
+
+Este projeto constitui uma prova de conceito (*Proof of Concept — PoC*) realizada em 23/12/2026 e destinada a avaliar a capacidade de um modelo de linguagem de grande escala (*Large Language Model — LLM*) no desenvolvimento de aplicações web tridimensionais por meio de técnicas de **modelagem e programação procedural**.
+
+O experimento utilizou o modelo **DeepSeek V4.1 Flash 12-14** como agente de apoio ao processo de desenvolvimento, incluindo a geração, estruturação e implementação de código para construção de um ambiente 3D interativo executado diretamente no navegador.
+
+A aplicação consiste em uma simulação procedural de um ambiente portuário industrial, contemplando a composição geométrica de elementos tridimensionais, como navio porta-contêineres, guindastes, estruturas operacionais e veículos de apoio. Também foram implementados mecanismos de animação, movimentação de componentes, iluminação e interação com a cena.
+
+Do ponto de vista técnico, o estudo busca avaliar a aplicabilidade de modelos de IA na geração de aplicações gráficas interativas, especialmente quanto à capacidade de produzir estruturas geométricas por código, implementar comportamentos dinâmicos e integrar diferentes componentes de uma aplicação 3D para a web.
+
+### Métrica de custo do experimento
+
+O custo total registrado para a utilização do modelo durante as atividades de desenvolvimento e testes foi de **US$ 0,40 (quarenta centavos de dólar)**.
+
+Esse valor representa exclusivamente o consumo computacional associado às interações com o modelo de IA, não contemplando eventuais custos de infraestrutura, hospedagem, domínio ou serviços externos.
+
+### Considerações
+
+O experimento demonstra uma aplicação prática do desenvolvimento assistido por IA na construção de ambientes tridimensionais procedurais para a web. Além da avaliação funcional da simulação, a PoC permite observar a relação entre capacidade de geração de código, complexidade da implementação e custo de utilização do modelo.
+
+Os resultados constituem uma referência inicial para estudos posteriores envolvendo engenharia de software assistida por IA, geração procedural de conteúdo 3D e desenvolvimento de aplicações gráficas interativas com baixo custo de prototipagem.
+
+---
 
 ![Visão geral do porto](public/screenshots/01-visao-geral.png)
 
@@ -164,7 +190,7 @@ flowchart TD
 ```text
 porto-3d-procedural/
 ├── README.md
-├── readme.md                  # caracterização do experimento
+├── note.md                    # caracterização do experimento
 ├── LICENSE
 ├── .gitignore
 ├── package.json
@@ -175,7 +201,7 @@ porto-3d-procedural/
 ├── index.html
 ├── public/
 │   ├── favicon.svg
-│   └── screenshots/           # 10 screenshots reais da aplicação
+│   └── screenshots/           # 26 screenshots reais da aplicação
 ├── src/
 │   ├── main.ts
 │   ├── app/Application.ts
@@ -247,7 +273,7 @@ npm run build        # verificação de tipos + build de produção
 npm run preview      # serve o build de produção
 npm run test         # testes unitários (Vitest)
 npm run test:e2e     # testes end-to-end (Playwright)
-npm run screenshots  # captura os 10 screenshots em public/screenshots/
+npm run screenshots  # captura os 26 screenshots em public/screenshots/
 ```
 
 Acesso pela rede local:
@@ -365,6 +391,24 @@ Todas as imagens foram capturadas pela própria aplicação com `npm run screens
 | `08-vista-aerea.png` | Distribuição espacial |
 | `09-por-do-sol.png` | Iluminação de pôr do sol |
 | `10-modo-didatico.png` | Rótulos e elementos explicativos |
+| `11-cais-detalhes.png` | Cais: defensas, cabeços, sinalização e tubulações |
+| `12-mar-boias.png` | Mar procedural e boias com luz intermitente |
+| `13-rebocador.png` | Rebocador auxiliar em manobra |
+| `14-chuva.png` | Modo chuva com partículas e piso molhado |
+| `15-neblina.png` | Neblina atmosférica ao amanhecer |
+| `16-vista-isometrica.png` | Câmera ortográfica isométrica |
+| `17-modo-depuracao.png` | Wireframe, eixos, bounding boxes e trajetórias |
+| `18-armazem.png` | Armazém industrial com docas e telhado corrugado |
+| `19-administrativo.png` | Prédio administrativo de 3 pavimentos |
+| `20-portaria.png` | Portaria com guarita, cancela e semáforo |
+| `21-alto-bloom.png` | Perfil alto com bloom no período noturno |
+| `22-cinematografica.png` | Câmera cinematográfica em movimento |
+| `23-acompanhamento.png` | Câmera de acompanhamento do rebocador |
+| `24-camadas.png` | Painel de camadas com contêineres/veículos ocultos |
+| `25-noturno-aereo.png` | Vista aérea noturna |
+| `26-equipamentos.png` | Reach stacker e empilhadeira no pátio |
+
+### Destaques
 
 ![Navio](public/screenshots/02-navio.png)
 ![Guindaste](public/screenshots/03-guindaste.png)
@@ -373,6 +417,31 @@ Todas as imagens foram capturadas pela própria aplicação com `npm run screens
 ![Interação](public/screenshots/07-interacao.png)
 ![Vista aérea](public/screenshots/08-vista-aerea.png)
 ![Modo didático](public/screenshots/10-modo-didatico.png)
+
+### Cais, mar e equipamentos
+
+![Cais](public/screenshots/11-cais-detalhes.png)
+![Mar e boias](public/screenshots/12-mar-boias.png)
+![Rebocador](public/screenshots/13-rebocador.png)
+![Equipamentos](public/screenshots/26-equipamentos.png)
+
+### Edificações
+
+![Armazém](public/screenshots/18-armazem.png)
+![Administrativo](public/screenshots/19-administrativo.png)
+![Portaria](public/screenshots/20-portaria.png)
+
+### Clima, câmeras e modos
+
+![Chuva](public/screenshots/14-chuva.png)
+![Neblina](public/screenshots/15-neblina.png)
+![Isométrica](public/screenshots/16-vista-isometrica.png)
+![Depuração](public/screenshots/17-modo-depuracao.png)
+![Bloom](public/screenshots/21-alto-bloom.png)
+![Cinematográfica](public/screenshots/22-cinematografica.png)
+![Acompanhamento](public/screenshots/23-acompanhamento.png)
+![Camadas](public/screenshots/24-camadas.png)
+![Noturno aéreo](public/screenshots/25-noturno-aereo.png)
 
 ## Diagramas
 

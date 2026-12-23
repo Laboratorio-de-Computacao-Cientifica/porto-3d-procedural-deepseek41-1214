@@ -145,9 +145,9 @@ export class Crane {
         this.group.add(bogie);
 
         // rodas
-        for (const dz of [-1.1, 1.1]) {
+        for (const dx of [-0.6, 0.6]) {
           const wheel = this.geo.wheel(0.55, 0.4, this.mat.rubber(), dark);
-          wheel.position.set(sx * halfSpan, 0.55, sz * halfGauge + dz);
+          wheel.position.set(sx * halfSpan + dx, 0.55, sz * halfGauge);
           this.group.add(wheel);
           this.wheels.push(wheel);
         }

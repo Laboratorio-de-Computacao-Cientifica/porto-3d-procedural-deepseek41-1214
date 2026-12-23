@@ -292,19 +292,22 @@ export class Application {
   private buildVehicles(): void {
     const rng = new SeededRandom(this.seed ^ 0x1b873593);
 
-    // rota principal dos caminhões: portaria → via principal → pátio → cais → saída
+    // rota principal dos caminhões: portaria → via norte-sul → via leste-oeste
+    // → área leste → via sul → portaria. Mantém-se nos corredores livres do pátio.
     const truckRoute = this.routeManager.addRoute("truck-main", [
-      { x: 0, z: -80, speed: 8 },
-      { x: 0, z: -40, speed: 10 },
-      { x: 40, z: -30, speed: 10 },
-      { x: 70, z: 0, speed: 9 },
-      { x: 70, z: 40, speed: 8 },
-      { x: 30, z: 46, speed: 7, stop: 2 },
-      { x: -30, z: 46, speed: 7 },
-      { x: -70, z: 30, speed: 8 },
-      { x: -70, z: -20, speed: 9 },
-      { x: -40, z: -60, speed: 9 },
-      { x: -10, z: -80, speed: 8 },
+      { x: 4, z: -83, speed: 8 },
+      { x: 4, z: -60, speed: 10 },
+      { x: 4, z: -30, speed: 10 },
+      { x: 4, z: 0, speed: 9 },
+      { x: 4, z: 14, speed: 8 },
+      { x: 30, z: 14, speed: 7, stop: 2 },
+      { x: 70, z: 14, speed: 9 },
+      { x: 106, z: 14, speed: 8 },
+      { x: 106, z: -20, speed: 9 },
+      { x: 106, z: -50, speed: 9 },
+      { x: 106, z: -83, speed: 8 },
+      { x: 70, z: -83, speed: 9 },
+      { x: 30, z: -83, speed: 9 },
     ]);
 
     const truckColors = [0x2f5d8a, 0xc02a22, 0x2f6b45, 0xd8a020, 0x7a8088];
@@ -330,18 +333,19 @@ export class Application {
         wheelRadius: 0.62,
         truck,
         paused: false,
+        groundY: 0.4,
       });
     }
 
     // reach stacker no pátio
     this.reachStacker = new ReachStacker(this.geometry, this.materials);
-    this.reachStacker.group.position.set(-40, 0, -10);
+    this.reachStacker.group.position.set(-40, 0.4, -10);
     this.reachStacker.group.rotation.y = 0.6;
     this.sceneManager.add("vehicles", this.reachStacker.group);
 
     // empilhadeira próxima ao armazém
     this.forklift = new Forklift(this.geometry, this.materials);
-    this.forklift.group.position.set(-52, 0, -34);
+    this.forklift.group.position.set(-52, 0.4, -28.8);
     this.forklift.group.rotation.y = -0.4;
     this.sceneManager.add("vehicles", this.forklift.group);
   }
@@ -683,6 +687,12 @@ export class Application {
     this.forklift.update(delta);
     this.reachStacker.update(delta);
     this.vehicleController.update(delta);
+    // cancela abre quando um caminhão se aproxima da portaria
+    const gateNear = this.trucks.some((t) => {
+      const p = t.group.position;
+      return p.z < -70 && p.z > -95 && p.x > -12 && p.x < 16;
+    });
+    this.buildings.setGateOpen(gateNear);
     this.water.update(delta);
     this.sky.update(delta);
     this.weather.update(delta);

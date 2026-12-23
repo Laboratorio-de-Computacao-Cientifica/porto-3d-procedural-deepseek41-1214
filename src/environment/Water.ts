@@ -48,6 +48,8 @@ const fragmentShader = /* glsl */ `
   uniform float uFogDensity;
   uniform vec3 uFogColor;
   uniform float uQuayZ;
+  uniform float uLandHalfX;
+  uniform float uLandMinZ;
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
@@ -69,6 +71,10 @@ const fragmentShader = /* glsl */ `
   }
 
   void main() {
+    // descarta a água sob o continente e sob o porto (evita ondas no piso)
+    if (vWorldPos.z < uLandMinZ) discard;
+    if (vWorldPos.z < uQuayZ && abs(vWorldPos.x) < uLandHalfX) discard;
+
     vec3 N = normalize(vNormal);
     vec3 V = normalize(cameraPosition - vWorldPos);
     vec3 L = normalize(uSunDirection);
@@ -132,6 +138,8 @@ export interface WaterUniforms {
   uFogDensity: { value: number };
   uFogColor: { value: THREE.Color };
   uQuayZ: { value: number };
+  uLandHalfX: { value: number };
+  uLandMinZ: { value: number };
 }
 
 /**
@@ -163,6 +171,8 @@ export class Water {
       uFogDensity: { value: 0.0011 },
       uFogColor: { value: new THREE.Color(0x9fc0d8) },
       uQuayZ: { value: WORLD.quayEdgeZ },
+      uLandHalfX: { value: WORLD.landHalfX },
+      uLandMinZ: { value: WORLD.yardMinZ + 2 },
     };
 
     this.material = new THREE.ShaderMaterial({

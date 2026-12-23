@@ -184,13 +184,13 @@ export class Buildings {
     // estacionamento
     const parkMat = this.mat.asphalt(4, 2);
     const park = new THREE.Mesh(this.geo.box(30, 0.1, 14), parkMat);
-    park.position.set(x, 0.05, z + d / 2 + 10);
+    park.position.set(x, 0.35, z + d / 2 + 10);
     park.receiveShadow = true;
     this.group.add(park);
     const lineMat = this.mat.paintedSteel(0xe8e8e0, 0.9, 0.1);
     for (let i = 0; i < 8; i++) {
       const line = new THREE.Mesh(this.geo.box(0.12, 0.02, 5), lineMat);
-      line.position.set(x - 12 + i * 3.4, 0.11, z + d / 2 + 10);
+      line.position.set(x - 12 + i * 3.4, 0.41, z + d / 2 + 10);
       this.group.add(line);
     }
 
@@ -227,7 +227,7 @@ export class Buildings {
     const roadMat = this.mat.asphalt(6, 2);
     for (const dx of [-4, 4]) {
       const road = new THREE.Mesh(this.geo.box(6, 0.1, 16), roadMat);
-      road.position.set(x + dx, 0.05, z + 4);
+      road.position.set(x + dx, 0.35, z + 4);
       road.receiveShadow = true;
       this.group.add(road);
     }
@@ -272,12 +272,12 @@ export class Buildings {
     for (let fx = -WORLD.landHalfX + 6; fx < WORLD.landHalfX - 6; fx += 6) {
       if (Math.abs(fx) < 12) continue; // abertura da portaria
       const post = new THREE.Mesh(this.geo.box(0.12, 2.4, 0.12), fenceMat);
-      post.position.set(fx, 1.2, z - 4);
+      post.position.set(fx, 1.2, z - 6);
       this.group.add(post);
     }
     for (const y of [0.6, 1.4, 2.2]) {
       const rail = new THREE.Mesh(this.geo.box(WORLD.landHalfX * 2 - 12, 0.06, 0.06), fenceMat);
-      rail.position.set(0, y, z - 4);
+      rail.position.set(0, y, z - 6);
       this.group.add(rail);
     }
   }
@@ -291,7 +291,7 @@ export class Buildings {
       [40, 40],
       [100, 40],
       [-90, -20],
-      [0, -20],
+      [-25.9, -20],
       [90, -20],
       [-60, -70],
       [60, -70],

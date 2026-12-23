@@ -137,11 +137,12 @@ export class GeometryFactory {
   wheel(radius: number, width: number, tireMat: THREE.Material, rimMat: THREE.Material): THREE.Group {
     const g = new THREE.Group();
     const tire = new THREE.Mesh(this.cylinder(radius, radius, width, 16), tireMat);
-    tire.rotation.z = Math.PI / 2;
+    // eixo da roda ao longo de Z (lateral do veículo, cujo frente é +X)
+    tire.rotation.x = Math.PI / 2;
     tire.castShadow = true;
     g.add(tire);
     const rim = new THREE.Mesh(this.cylinder(radius * 0.55, radius * 0.55, width * 1.04, 12), rimMat);
-    rim.rotation.z = Math.PI / 2;
+    rim.rotation.x = Math.PI / 2;
     g.add(rim);
     return g;
   }

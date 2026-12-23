@@ -136,7 +136,7 @@ export class Truck {
 
   rotateWheels(distance: number): void {
     const angle = distance / 0.62;
-    for (const w of this.wheels) w.rotation.x += angle;
+    for (const w of this.wheels) w.rotation.z += angle;
   }
 
   getContainer(): THREE.Group | null {
