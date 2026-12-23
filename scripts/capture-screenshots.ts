@@ -192,8 +192,8 @@ const SHOTS: Shot[] = [
   },
   {
     file: "20-portaria.png",
-    camera: [34, 14, -108],
-    target: [0, 4, -84],
+    camera: [20, 9, -100],
+    target: [-2, 4, -84],
     hour: 15,
     panels: false,
   },
@@ -240,8 +240,8 @@ const SHOTS: Shot[] = [
   },
   {
     file: "26-equipamentos.png",
-    camera: [-18, 12, -14],
-    target: [-46, 4, -22],
+    camera: [-22, 20, -4],
+    target: [-46, 3, -24],
     hour: 15,
     panels: false,
   },
