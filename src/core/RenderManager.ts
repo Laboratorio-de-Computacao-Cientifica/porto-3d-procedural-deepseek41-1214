@@ -102,9 +102,9 @@ export class RenderManager {
     this.renderPass = new RenderPass(scene, camera);
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.45,
-      0.6,
-      0.82,
+      0.28,
+      0.5,
+      0.9,
     );
     this.bloomPass.enabled = this.bloomEnabled;
     this.outputPass = new OutputPass();

@@ -124,8 +124,8 @@ const SHOTS: Shot[] = [
   },
   {
     file: "11-cais-detalhes.png",
-    camera: [36, 10, 80],
-    target: [4, 4, 56],
+    camera: [-10, 9, 38],
+    target: [-70, 3, 58],
     hour: 15,
     panels: false,
     advance: 18,
@@ -192,7 +192,7 @@ const SHOTS: Shot[] = [
   },
   {
     file: "20-portaria.png",
-    camera: [26, 16, -48],
+    camera: [34, 14, -108],
     target: [0, 4, -84],
     hour: 15,
     panels: false,
@@ -210,7 +210,7 @@ const SHOTS: Shot[] = [
     file: "22-cinematografica.png",
     camera: [150, 110, 170],
     target: [0, 10, 30],
-    hour: 17.2,
+    hour: 15.5,
     panels: false,
     cameraMode: "cinematic",
   },
@@ -220,7 +220,7 @@ const SHOTS: Shot[] = [
     target: [0, 4, -40],
     hour: 15,
     panels: true,
-    follow: "TRK-01",
+    follow: "tugboat",
   },
   {
     file: "24-camadas.png",
@@ -237,6 +237,13 @@ const SHOTS: Shot[] = [
     hour: 21,
     panels: false,
     cameraMode: "aerial",
+  },
+  {
+    file: "26-equipamentos.png",
+    camera: [-18, 12, -14],
+    target: [-46, 4, -22],
+    hour: 15,
+    panels: false,
   },
 ];
 
@@ -355,7 +362,9 @@ async function main(): Promise<void> {
     await page.waitForTimeout(2000);
 
     console.log("Capturando screenshots em public/screenshots/ …");
-    for (const shot of SHOTS) {
+    const only = process.argv.slice(2);
+    const shots = only.length > 0 ? SHOTS.filter((s) => only.some((o) => s.file.includes(o))) : SHOTS;
+    for (const shot of shots) {
       await capture(page, shot);
     }
 
