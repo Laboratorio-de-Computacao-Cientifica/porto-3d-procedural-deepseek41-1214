@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porto 3D — Simulação Portuária Procedural</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+      <div id="ui-root"></div>
+      <div id="boot-overlay">
+        <div class="boot-card">
+          <div class="boot-title">PORTO 3D</div>
+          <div class="boot-sub">Construindo cenário procedural…</div>
+          <div class="boot-bar"><span id="boot-progress"></span></div>
+          <div class="boot-step" id="boot-step">Inicializando renderer</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

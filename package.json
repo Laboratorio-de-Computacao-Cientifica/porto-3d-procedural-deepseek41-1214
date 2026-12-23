@@ -1,0 +1,29 @@
+{
+  "name": "porto-3d-procedural",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Porto industrial 3D procedural e interativo — PoC de modelagem procedural com Three.js",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "screenshots": "node --experimental-strip-types scripts/capture-screenshots.ts"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "0.188.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

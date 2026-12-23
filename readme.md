@@ -1,6 +1,6 @@
 ## Caracterização do experimento
 
-Este projeto constitui uma prova de conceito (*Proof of Concept — PoC*) destinada a avaliar a capacidade de um modelo de linguagem de grande escala (*Large Language Model — LLM*) no desenvolvimento de aplicações web tridimensionais por meio de técnicas de **modelagem e programação procedural**.
+Este projeto constitui uma prova de conceito (*Proof of Concept — PoC*) realizada em 23/12/2026 e destinada a avaliar a capacidade de um modelo de linguagem de grande escala (*Large Language Model — LLM*) no desenvolvimento de aplicações web tridimensionais por meio de técnicas de **modelagem e programação procedural**.
 
 O experimento utilizou o modelo **DeepSeek V4.1 Flash 12-14** como agente de apoio ao processo de desenvolvimento, incluindo a geração, estruturação e implementação de código para construção de um ambiente 3D interativo executado diretamente no navegador.
 
